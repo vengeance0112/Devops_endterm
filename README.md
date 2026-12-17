@@ -50,4 +50,4 @@ The app listens only on Ubuntu's loopback interface. The firewall permits HTTPS 
 
 ## Submission evidence
 
-See the [verification evidence index](docs/evidence/index.md) for 14 high-resolution captures linked to the underlying checks. The [verification record](docs/verification.md) summarizes the observed pass and warning results.
+See the [verification evidence index](docs/evidence/index.md) for nine black WSL terminal captures and the assignment flowchart. The [verification record](docs/verification.md) summarizes the observed pass and warning results.
