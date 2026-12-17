@@ -7,30 +7,26 @@ A Python web app deployed on a Windows laptop using Ubuntu 24.04 on WSL 2. The p
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Windows["Windows laptop"]
-        Client["Browser or curl.exe"]
-        SSHClient["Windows SSH client"]
-    end
+flowchart TB
+    Windows["Windows laptop"]
+    WSL["Ubuntu 24.04 on WSL 2"]
+    Nginx["nginx · TCP 80"]
+    Gunicorn["Gunicorn · 127.0.0.1:8000"]
+    App["Python app · / and /health"]
+    SSH["OpenSSH · TCP 22"]
+    Timer["systemd timer"]
+    Monitor["Health and resource checks"]
+    Log["Timestamped log"]
 
-    subgraph Ubuntu["Ubuntu 24.04 on WSL 2"]
-        Nginx["nginx reverse proxy · TCP 80"]
-        Gunicorn["Gunicorn · 127.0.0.1:8000"]
-        App["Python WSGI app · / and /health"]
-        OpenSSH["OpenSSH · TCP 22 · devopslab"]
-        Timer["systemd timer · every 5 minutes"]
-        Monitor["Monitor · disk, memory, CPU, HTTP"]
-        Log["Timestamped monitor log"]
-
-        Nginx -->|"Proxy to Linux loopback"| Gunicorn
-        Gunicorn --> App
-        Timer --> Monitor
-        Monitor -->|"GET /health"| Nginx
-        Monitor --> Log
-    end
-
-    Client -->|"WSL localhost forwarding · HTTP"| Nginx
-    SSHClient -->|"WSL localhost forwarding · key login"| OpenSSH
+    Windows -->|"Localhost forwarding"| WSL
+    WSL -->|"HTTP"| Nginx
+    Nginx -->|"Reverse proxy"| Gunicorn
+    Gunicorn --> App
+    WSL -->|"SSH key login"| SSH
+    WSL --> Timer
+    Timer --> Monitor
+    Monitor -.->|"Checks /health"| Nginx
+    Monitor --> Log
 ```
 
 | Component | Runtime configuration | Role |
