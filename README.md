@@ -8,4 +8,4 @@ Windows browser or curl → WSL localhost forwarding → nginx on port 80 → ap
 
 ## Verification
 
-Verify each change using a Windows request to the nginx endpoint.
+Verify each change with /health and inspect the timestamped monitoring log after the scheduled check.
