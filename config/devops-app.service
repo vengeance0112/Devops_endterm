@@ -1,0 +1,15 @@
+[Unit]
+Description=DevOps end-term web application
+After=network.target
+
+[Service]
+Type=simple
+User=devopsapp
+Group=devopsapp
+WorkingDirectory=/opt/devops-endterm/app
+EnvironmentFile=/etc/devops-endterm/app.env
+ExecStart=/usr/bin/gunicorn --workers 1 --bind ${APP_BIND} --access-logfile - web:application
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
