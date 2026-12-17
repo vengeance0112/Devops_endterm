@@ -47,3 +47,7 @@ The app listens only on Ubuntu's loopback interface. The firewall permits HTTPS 
 - `scripts/monitor.sh` checks disk, available memory, sampled CPU utilization and the nginx health response. It logs OK or WARN with timestamps and exits 0 for healthy, 1 for warnings, or 2 for a check error.
 - `/etc/devops-endterm/app.env` and `/etc/devops-endterm/monitor.env` hold deployment settings.
 - `docs/` includes the [requirements checklist](docs/requirements.md) and [troubleshooting write-up](docs/troubleshooting.md).
+
+## Submission evidence
+
+See the [verification evidence index](docs/evidence/index.md) for 14 high-resolution captures linked to the underlying checks. The [verification record](docs/verification.md) summarizes the observed pass and warning results.
