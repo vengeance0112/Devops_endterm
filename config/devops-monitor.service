@@ -1,0 +1,12 @@
+[Unit]
+Description=Check DevOps application and server resource usage
+After=nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/devops-monitor
+EnvironmentFile=/etc/devops-endterm/monitor.env
+LogsDirectory=devops-endterm
+LogsDirectoryMode=0750
+UMask=0027
+SuccessExitStatus=1
