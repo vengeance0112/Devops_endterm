@@ -68,33 +68,16 @@ p {{ color: #425c68; margin: 0 0 1rem }}
 .actions {{ display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem }}
 .health {{ padding: .55rem .85rem; border-radius: .4rem; background: #176b62; color: white }}
 .motion {{ color: #425c68; font-size: .875rem }}
-main:has(#pause:checked) .link::before {{
-  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
-  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
-}}
-.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
-.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
-.link::after {{ animation-play-state: paused }}
+main:has(#pause:checked) .link::after {{ animation-play-state: paused }}
 @media (max-width: 45rem) {{
   .flow {{ grid-template-columns: 1fr }}
   .flow > * {{ grid-area: auto }}
   .link {{ width: 2px; height: 1.25rem; justify-self: center }}
-  .link::before {{
-  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
-  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
-}}
-.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
-.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
-.link::after {{ left: -3px; top: 0; animation-name: down }}
+  .flow .link::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
+  .link::after {{ left: -3px; top: 0; animation-name: down }}
 }}
 @media (prefers-reduced-motion: reduce) {{
-  .link::before {{
-  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
-  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
-}}
-.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
-.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
-.link::after {{ animation: none }}
+  .link::after {{ animation: none }}
   .motion {{ display: none }}
 }}
 </style>
