@@ -22,39 +22,102 @@ def application(environ, start_response):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{name}</title>
 <style>
-* {{ box-sizing:border-box }}
-body {{ font:1rem/1.6 system-ui; color:#172f3d; background:#f3f7f7; margin:0 }}
-main {{ max-width:55rem; padding:0 1.25rem; margin:clamp(2rem,8vw,5rem) auto }}
-h1 {{ font-size:clamp(2rem,5vw,3.25rem); line-height:1.1; letter-spacing:-.04em }}
-p {{ color:#425c68 }}
-.flow {{ display:grid; grid-template-columns:1fr 2rem 1fr 2rem 1fr; align-items:center; margin:2rem 0 }}
-.node {{ border:1px solid #cad9de; border-radius:.6rem; background:white; padding:1.1rem }}
-.node span {{ display:block; margin-top:.4rem; font-size:.875rem; color:#425c68 }}
-.link {{ height:2px; margin:0 .2rem; background:#87a9aa; position:relative }}
-.link::after {{ content:""; position:absolute; top:-3px; width:8px; height:8px; background:#176b62; border-radius:50%; animation:packet 1.2s ease-in-out 4 }}
-.link:nth-child(4)::after {{ animation-delay:.6s }}
-@keyframes packet {{ from {{ left:0 }} to {{ left:calc(100% - 8px) }} }}
-@media (max-width:40rem) {{
-  .flow {{ grid-template-columns:1fr }}
-  .link {{ height:1.3rem; width:2px; margin:0 auto }}
-  .link::after {{ left:-3px; animation-name:down }}
+* {{ box-sizing: border-box }}
+body {{ margin: 0; background: #f3f7f7; color: #172f3d; font: 1rem/1.55 system-ui, sans-serif }}
+main {{ max-width: 65rem; margin: clamp(2rem, 7vw, 4.5rem) auto; padding: 0 1.25rem }}
+h1 {{ margin: 0 0 .75rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.045em }}
+p {{ color: #425c68; margin: 0 0 1rem }}
+.flow {{ display: grid; grid-template-columns: 1fr 2.6rem 1fr 2.6rem 1fr; align-items: stretch; margin: 1.75rem 0 1.25rem }}
+.node {{ min-width: 0; padding: 1rem; border: 1px solid #c8d9db; border-radius: .65rem; background: white }}
+.node strong, .node span {{ display: block }}
+.node strong {{ line-height: 1.2 }}
+.node span {{ margin-top: .45rem; color: #425c68; font-size: .9rem }}
+.node code {{ overflow-wrap: anywhere }}
+.link {{ align-self: center; position: relative; height: 2px; background: #8aabab }}
+.link::before {{
+  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
+  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
 }}
-@keyframes down {{ from {{ top:0 }} to {{ top:calc(100% - 8px) }} }}
-@media (prefers-reduced-motion:reduce) {{ .link::after {{ animation:none }} }}
-a {{ display:inline-block; padding:.6rem 1rem; background:#176b62; color:white; border-radius:.45rem }}
+.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
+.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
+.link::after {{
+  content: ""; position: absolute; top: -3px; left: var(--start, 0%); width: 8px; height: 8px;
+  border-radius: 50%; background: #176b62; opacity: 0;
+  animation: across 8s linear infinite var(--delay, 0s);
+}}
+.handoff {{ --delay: 1.35s }}
+.turn {{ grid-area: 2 / 5; justify-self: center; width: 2px; height: 2rem; --delay: 2.7s }}
+.turn::after {{ left: -3px; top: 0; animation-name: down }}
+.gunicorn {{ grid-area: 3 / 5 }}
+.to-app {{ grid-area: 3 / 4; --start: calc(100% - 8px); --end: 0%; --delay: 4.05s }}
+.app {{ grid-area: 3 / 3 }}
+.to-response {{ grid-area: 3 / 2; --start: calc(100% - 8px); --end: 0%; --delay: 5.4s }}
+.response {{ grid-area: 3 / 1; background: #eaf4f1 }}
+@keyframes across {{
+  0% {{ left: var(--start, 0%); opacity: 0 }}
+  2% {{ opacity: 1 }}
+  15% {{ opacity: 1 }}
+  17%, 100% {{ left: var(--end, calc(100% - 8px)); opacity: 0 }}
+}}
+@keyframes down {{
+  0% {{ top: 0; opacity: 0 }}
+  2% {{ opacity: 1 }}
+  15% {{ opacity: 1 }}
+  17%, 100% {{ top: calc(100% - 8px); opacity: 0 }}
+}}
+.actions {{ display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem }}
+.health {{ padding: .55rem .85rem; border-radius: .4rem; background: #176b62; color: white }}
+.motion {{ color: #425c68; font-size: .875rem }}
+main:has(#pause:checked) .link::before {{
+  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
+  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
+}}
+.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
+.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
+.link::after {{ animation-play-state: paused }}
+@media (max-width: 45rem) {{
+  .flow {{ grid-template-columns: 1fr }}
+  .flow > * {{ grid-area: auto }}
+  .link {{ width: 2px; height: 1.25rem; justify-self: center }}
+  .link::before {{
+  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
+  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
+}}
+.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
+.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
+.link::after {{ left: -3px; top: 0; animation-name: down }}
+}}
+@media (prefers-reduced-motion: reduce) {{
+  .link::before {{
+  content: ""; position: absolute; right: 2px; top: -3px; width: 6px; height: 6px;
+  border-top: 2px solid #668e8e; border-right: 2px solid #668e8e; transform: rotate(45deg);
+}}
+.to-app::before, .to-response::before {{ right: auto; left: 2px; transform: rotate(225deg) }}
+.turn::before {{ right: auto; left: -3px; top: auto; bottom: 2px; transform: rotate(135deg) }}
+.link::after {{ animation: none }}
+  .motion {{ display: none }}
+}}
 </style>
 <main>
 <h1>{name}</h1>
-<p>Follow an HTTP request from Windows to the Python app running on Ubuntu WSL 2.</p>
-<section class="flow" aria-label="HTTP request path">
-<div class="node"><strong>Windows client</strong><span>A browser or curl sends the request.</span></div>
-<div class="link" aria-hidden="true"></div>
-<div class="node"><strong>nginx · TCP 80</strong><span>The proxy forwards it to the backend.</span></div>
-<div class="link" aria-hidden="true"></div>
-<div class="node"><strong>Gunicorn · TCP 8000</strong><span>Calls the Python app on loopback.</span></div>
+<p>Follow a request from Windows into Ubuntu WSL 2 and back to the browser.</p>
+<section class="flow" aria-label="HTTP request and response path">
+  <div class="node"><strong>Windows client</strong><span>The browser or curl sends <code>GET /health</code> to <code>127.0.0.1:80</code>.</span></div>
+  <div class="link" aria-hidden="true"></div>
+  <div class="node"><strong>WSL localhost forwarding</strong><span>Passes the Windows connection to the listener inside Ubuntu.</span></div>
+  <div class="link handoff" aria-hidden="true"></div>
+  <div class="node"><strong>nginx reverse proxy</strong><span>Receives HTTP on port 80 and opens a separate connection to <code>127.0.0.1:8000</code>.</span></div>
+  <div class="link turn" aria-hidden="true"></div>
+  <div class="node gunicorn"><strong>Gunicorn</strong><span>Listens on Ubuntu loopback and passes the request to the Python app through WSGI.</span></div>
+  <div class="link to-app" aria-hidden="true"></div>
+  <div class="node app"><strong>Python route</strong><span>Handles <code>/health</code> and creates an HTTP 200 response with a JSON body.</span></div>
+  <div class="link to-response" aria-hidden="true"></div>
+  <div class="node response"><strong>Response to Windows</strong><span>Gunicorn returns the result to nginx, which relays it to the original client.</span></div>
 </section>
-<p>The Python response returns through nginx. The moving dots illustrate the request path.</p>
-<a href="/health">Check live health</a>
+<div class="actions">
+  <a class="health" href="/health">Check live health</a>
+  <label class="motion"><input id="pause" type="checkbox"> Pause illustration</label>
+</div>
 </main>
 </html>
 """
