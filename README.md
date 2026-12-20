@@ -112,7 +112,7 @@ curl.exe -i http://127.0.0.1/
 curl.exe -i http://127.0.0.1/health
 ```
 
-The home page should return HTTP `200`. The health route should return HTTP `200` and `{"status": "ok"}`. Before accepting a new SSH host key, print the server fingerprint in Ubuntu with `sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, then compare it with the Windows client's prompt.
+The home page shows a short illustration of the HTTP request path. It should return HTTP `200`. The health route should return HTTP `200` and `{"status": "ok"}`. Before accepting a new SSH host key, print the server fingerprint in Ubuntu with `sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, then compare it with the Windows client's prompt.
 
 ```powershell
 $key = Join-Path $env:USERPROFILE ".ssh\devops_endterm_lab"
